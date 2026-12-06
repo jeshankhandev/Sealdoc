@@ -2,7 +2,6 @@
 
 Sealdoc is a React-based document vault interface designed to help users organize and manage important files. The project currently contains a responsive frontend prototype with a public landing page, authentication screens, subscription-plan selection, and a dashboard for document and account-security management.
 
-> **Project status:** Frontend prototype. The ZIP does not contain a backend implementation, database, file-storage service, encryption implementation, or payment-gateway integration. Security and encryption statements in the interface should be treated as product design goals until they are implemented and independently tested.
 
 ## Features
 
@@ -19,9 +18,6 @@ Sealdoc is a React-based document vault interface designed to help users organiz
 - Password-strength indicator.
 - Plan selection passed from the pricing section through URL query parameters.
 
-The forms are prepared to call these backend endpoints:
-- `POST /api/auth/login`
-- `POST /api/auth/register`
 
 These endpoints are not implemented in this repository.
 
