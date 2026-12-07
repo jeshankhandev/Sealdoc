@@ -57,7 +57,7 @@ const NAV_ITEMS = [
   },
   {
     label: "Settings",
-    to: "/app/settings",
+    to: "settings",
     icon: "M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z",
   },
 ];
@@ -70,9 +70,9 @@ export default function Sidebar({ usedGb = 2.4, totalGb = 5, onNavigate }) {
       {/* Brand */}
       <div className="flex items-center gap-3 px-5 py-5">
         <div className="grid h-9 w-9 place-items-center rounded-full bg-blue-600 text-xs font-bold text-white">
-          SV
+          SD
         </div>
-        <span className="text-lg font-semibold text-white">SecureVault</span>
+        <span className="text-lg font-semibold text-white">Sealdoc</span>
       </div>
 
       {/* Navigation */}

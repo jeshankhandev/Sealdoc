@@ -11,13 +11,19 @@ import Favourites from "../assets/Pages/Backend-Page/Favourites";
 import Recent from "../assets/Pages/Backend-Page/Recent";
 import Trash from "../assets/Pages/Backend-Page/Trash";
 import SecurityCenter from "../assets/Pages/Backend-Page/SecurityCenter";
+import Settings from "../assets/Pages/Backend-Page/Settings";
+import ContactUs from "../assets/Pages/ContactUs";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: Root,
-    children: [{ index: true, Component: Home }],
+    children: [{ index: true, Component: Home },
+      { path: "contact", Component: ContactUs },
+    ],
+
   },
+  
   { path: "/login", Component: Login },
   { path: "/register", Component: Registration },
   {
@@ -31,6 +37,8 @@ export const router = createBrowserRouter([
       { path: "recent", Component: Recent },
       { path: "trash", Component: Trash },
       { path: "security", Component: SecurityCenter },
+      { path: "settings", Component: Settings },
+      
       
     ],
     

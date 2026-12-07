@@ -235,7 +235,7 @@ export default function Navbar() {
                   <Link to="/login" onClick={() => setOpen(false)} className="btn btn-outline btn-sm">
                     Log in
                   </Link>
-                  <Link to="/register" onClick={() => setOpen(false)} className="btn btn-primary btn-sm">
+                  <Link to="/dashboard" onClick={() => setOpen(false)} className="btn btn-primary btn-sm">
                     Get started
                   </Link>
                 </motion.div>

@@ -175,37 +175,40 @@ export default function Features() {
           style={{ y: glowA }}
           animate={{ x: [0, 40, 0] }}
           transition={{ duration: 14, ease: "easeInOut", repeat: Infinity }}
-          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-primary/20 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-primary/20 blur-3xl sm:h-80 sm:w-80"
         />
         <motion.div
           aria-hidden="true"
           style={{ y: glowB }}
           animate={{ x: [0, -40, 0] }}
           transition={{ duration: 16, ease: "easeInOut", repeat: Infinity }}
-          className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-secondary/25 blur-3xl"
+          className="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-secondary/25 blur-3xl sm:h-96 sm:w-96"
         />
 
-        <div className="relative mx-auto max-w-6xl px-4 py-16 lg:px-8 lg:py-24">
+        {/* RESPONSIVE: 16px side padding on phones, 24px on tablets, 32px on desktop */}
+        <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
           <motion.div style={{ y: headingY }} className="max-w-2xl">
-          <motion.div variants={item} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.4 }}>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Keep every important paper in one place, and stay in control of who sees it.
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-base-content/70">
-              Vault is built for the documents you cannot afford to lose or leak: contracts, IDs, tax
-              papers and family records.
-            </p>
-          </motion.div>
+            <motion.div variants={item} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.4 }}>
+              {/* RESPONSIVE: smaller heading on small phones */}
+              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
+                Keep every important paper in one place, and stay in control of who sees it.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-base-content/70">
+                Vault is built for the documents you cannot afford to lose or leak: contracts, IDs, tax
+                papers and family records.
+              </p>
+            </motion.div>
           </motion.div>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {/* Main feature */}
+          {/* RESPONSIVE: 1 column on phones, 2 on tablets, 3 on desktop */}
+          <div className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
+            {/* Main feature: full width on phone and tablet, 2 columns x 2 rows on desktop */}
             <motion.article
               variants={mainReveal}
               initial="hidden"
               whileInView="show"
               viewport={inView}
-              className="flex flex-col justify-between gap-8 rounded-2xl border border-base-300 bg-base-100 p-6 shadow-sm md:col-span-2 md:row-span-2 lg:p-8"
+              className="flex flex-col justify-between gap-8 rounded-2xl border border-base-300 bg-base-100 p-5 shadow-sm sm:col-span-2 sm:p-6 lg:row-span-2 lg:p-8"
             >
               <div className="max-w-md">
                 <motion.span
@@ -215,7 +218,9 @@ export default function Features() {
                 >
                   <Icon name="lock" className="h-6 w-6" />
                 </motion.span>
-                <h3 className="mt-5 text-2xl font-bold tracking-tight">Encrypted before it leaves your device</h3>
+                <h3 className="mt-5 text-xl font-bold tracking-tight sm:text-2xl">
+                  Encrypted before it leaves your device
+                </h3>
                 <p className="mt-3 text-sm leading-relaxed text-base-content/70">
                   Each file is locked on your own phone or computer, then uploaded. What we store is
                   unreadable, and only the person who uploaded a file can open it.
@@ -229,7 +234,7 @@ export default function Features() {
                     <motion.li
                       key={f.name}
                       variants={rowVariants}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-base-300 bg-base-200 px-4 py-3"
+                      className="flex items-center justify-between gap-3 rounded-xl border border-base-300 bg-base-200 px-3 py-3 sm:px-4"
                     >
                       <span className="flex min-w-0 items-center gap-3">
                         <motion.span
@@ -241,8 +246,12 @@ export default function Features() {
                         <span className="truncate text-sm font-medium">{f.name}</span>
                       </span>
                       <span className="flex shrink-0 items-center gap-3 text-xs text-base-content/60">
-                        {f.size}
-                        <motion.span variants={popVariants} className="badge badge-success badge-sm badge-outline">
+                        {/* RESPONSIVE: hide the file size on small phones so the name has room */}
+                        <span className="hidden sm:inline">{f.size}</span>
+                        <motion.span
+                          variants={popVariants}
+                          className="badge badge-success badge-sm badge-outline whitespace-nowrap"
+                        >
                           Encrypted
                         </motion.span>
                       </span>
@@ -271,13 +280,16 @@ export default function Features() {
                 whileInView="show"
                 viewport={inView}
                 whileHover={{ y: -6, transition: { type: "spring", stiffness: 300, damping: 20 } }}
-                className="group rounded-2xl border border-base-300 bg-base-100 p-6 shadow-sm transition-[border-color,box-shadow] duration-300 hover:border-primary/40 hover:shadow-lg"
+                className={`group rounded-2xl border border-base-300 bg-base-100 p-5 shadow-sm transition-[border-color,box-shadow] duration-300 hover:border-primary/40 hover:shadow-lg sm:p-6 ${
+                  // RESPONSIVE: on the 2-column tablet layout, the last card spans both columns so it is not left alone
+                  i === SMALL_FEATURES.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""
+                }`}
               >
                 <div className="flex items-start justify-between gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-content">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-content">
                     <Icon name={f.icon} />
                   </span>
-                  {f.plan && <span className="badge badge-ghost badge-sm">{f.plan}</span>}
+                  {f.plan && <span className="badge badge-ghost badge-sm whitespace-nowrap">{f.plan}</span>}
                 </div>
                 <h3 className="mt-4 text-base font-semibold">{f.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-base-content/70">{f.text}</p>

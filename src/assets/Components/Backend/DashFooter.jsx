@@ -38,7 +38,7 @@ export default function DashFooter({ vaultUnlocked = true, version = "1.0" }) {
             </Link>
           ))}
           <span className="text-slate-400">
-            © {year} SecureVault · v{version}
+            © {year} Sealdoc · v{version}
           </span>
         </nav>
       </div>
